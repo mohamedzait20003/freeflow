@@ -6,6 +6,7 @@ which `scripts/check-all.sh` and the pre-commit hook run). Do not edit them by h
 | Document | Kind | Source of truth |
 |---|---|---|
 | [architecture.md](architecture.md) | hand-written | - |
+| [ROADMAP.md](ROADMAP.md) | hand-written | - |
 | [db-design.md](db-design.md) | generated | SQLAlchemy models in `backend/src/freeflow/db.py` |
 | [traceability-matrix.md](traceability-matrix.md) / [.csv](traceability-matrix.csv) | generated | [requirements.yml](requirements.yml), `# REQ:` comments in `.feature` files, `backend/openapi.json`, test files |
 | [monitoring-matrix.md](monitoring-matrix.md) | generated | `tools/docgen/templates/monitoring-matrix.md`, `docker-compose.yml`, `config.py` |

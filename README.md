@@ -197,9 +197,11 @@ OpenAPI contract, and generated-docs freshness.
 
 ## Roadmap: cloud training on Kaggle 2xT4 and Colab
 
+The full plan, release by release, is in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
 **Planned, not built yet.** The goal is that a ready dataset version can train a detector without a local GPU.
-The backend would hand a version to a training runner and bring the weights back, driving the two free GPU
-platforms through their official command-line tools:
+A separate `freeflow-runner` on your own machine takes the job from the server, drives the two GPU platforms
+through their official command-line tools, and brings the weights back:
 
 | Runner | Hardware | Driven by | Flow |
 |---|---|---|---|
@@ -208,13 +210,12 @@ platforms through their official command-line tools:
 
 Intended shape:
 
-1. `POST /api/versions/{id}/train` with a runner (`kaggle` or `colab`) and training options.
-2. A training job goes into the same Postgres queue; the worker prepares the version export and drives the CLI.
-3. Progress and logs are stored on the job; weights and metrics land in MinIO next to the version.
+1. You start a training run on a dataset version, and it goes into the Postgres queue.
+2. Your runner picks it up, uploads the version export to a private Kaggle dataset or a Colab session, and trains there.
+3. Status, metrics and weights are sent back and stored with the version.
 
-Open points to settle while building it: how credentials for each platform are stored (they must never be written
-to logs or images), the exact accelerator string that selects two T4s in Kaggle's metadata, and the platforms' own
-session limits and terms of use for automated runs.
+The runner uses the CLI logins already on your machine. The FreeFlow server never receives or stores Kaggle or Google
+credentials.
 
 ## Docs
 
