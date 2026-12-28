@@ -54,7 +54,7 @@ def test_spec_is_valid_openapi(spec: dict[str, Any]) -> None:
 
 def test_app_metadata(spec: dict[str, Any]) -> None:
     assert spec["info"]["title"] == "freeflow"
-    assert spec["info"]["version"] == version("freeflow")
+    assert spec["info"]["version"] == version("freeflow-labeling")
     assert spec["info"]["description"]
 
 

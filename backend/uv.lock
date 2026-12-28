@@ -873,7 +873,7 @@ wheels = [
 ]
 
 [[package]]
-name = "freeflow"
+name = "freeflow-labeling"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

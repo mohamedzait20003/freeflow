@@ -94,7 +94,7 @@ def create_app(
 
     app = FastAPI(
         title="freeflow",
-        version=version("freeflow"),
+        version=version("freeflow-labeling"),
         description=_DESCRIPTION,
         lifespan=lifespan,
     )

@@ -1,7 +1,10 @@
 [project]
-name = "freeflow"
+name = "freeflow-labeling"
 version = "0.1.0"
 description = "Computer-vision dataset platform: fast manual labeling for object detection"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115",
@@ -22,6 +25,10 @@ dependencies = [
   "albumentations>=2.0.8",
   "numpy>=2",
 ]
+
+[project.urls]
+Repository = "https://github.com/yassienashrafwasfy/freeflow"
+Issues = "https://github.com/yassienashrafwasfy/freeflow/issues"
 
 [dependency-groups]
 dev = [
@@ -53,6 +60,9 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/freeflow"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/freeflow", "/README.md", "/LICENSE", "/pyproject.toml"]
 
 [tool.black]
 line-length = 88

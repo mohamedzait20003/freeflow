@@ -6,6 +6,8 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](backend/pyproject.toml)
+[![PyPI](https://img.shields.io/pypi/v/freeflow-labeling?logo=pypi)](https://pypi.org/project/freeflow-labeling/)
+[![PyPI monthly downloads](https://img.shields.io/pypi/dm/freeflow-labeling?logo=pypi&label=PyPI%20downloads)](https://pypi.org/project/freeflow-labeling/)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)](backend/openapi.json)
 [![PostgreSQL](https://img.shields.io/badge/state-PostgreSQL_16-4169E1?logo=postgresql&logoColor=white)](docs/db-design.md)
 [![MinIO](https://img.shields.io/badge/images-MinIO_(S3)-C72E49?logo=minio&logoColor=white)](docs/architecture.md)
@@ -102,6 +104,17 @@ scripts/dev-up.sh && scripts/check-all.sh
 ```
 
 All scripts are documented in [`scripts/README.md`](scripts/README.md).
+
+### Install the Python backend
+
+```sh
+python3.12 -m pip install freeflow-labeling
+```
+
+See the [backend package guide](backend/README.md) to start the API and worker
+with PostgreSQL and S3-compatible storage. Use the Docker quick start above
+for the complete app with the browser UI. The wheel and source distribution
+are also available on [GitHub Releases](https://github.com/yassienashrafwasfy/freeflow/releases).
 
 ## API
 
